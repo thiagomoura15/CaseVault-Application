@@ -51,6 +51,8 @@ Key property uses the CIA triad: C = confidentiality, I = integrity, A = availab
 
 ## Users and Trust Levels:
 
+Each user and their trust level in the application, with what they can and cannot do:
+
 |User   |Trust  |Allowed   |Not allowed   |
 |---|---|---|---|
 |Client user   |Low (External) |create incidents, upload authorised evidence,view their own organisation’s cases and approved reports.  |See other organisation cases, read analyst notes, change status or case assignement, see audit log.   |
@@ -60,3 +62,14 @@ Key property uses the CIA triad: C = confidentiality, I = integrity, A = availab
 |Anonymous visitor   |None   |See login page.   |Access anything else.   |
 |Attacker with stolen login   |Gained Victim's Rights  |Whatever the victims role allows them to do.   |Keep access after the account is disabled.    |
 
+## Security objectives:
+
+These objectives describe the security goals CaseVault will meet. Each one links to the assets it protects and the security areas used to achieve it.
+
+|ID   |Objective   |Main Asset  |Security Area  |
+|---|---|---|---|
+|O1   |Case records and evidence are only readable by the client's own organisation and the staff assign to them.   |Evidence, notes, report, case details   |Authentication (login, sessions) - role and tenant aware authorsation check on every request.  |
+|O2   |Every security-relevant action is attribultable to an indivdiual and connot be altered.   |Audit log   |Security logging of key actions (who, what, where) protected audit log with no edit or delete.  |
+|03  |Auditors can review acitivty without reading any evidence content.   |Evidence, Audit log   |Authorisation with Seperation of jobs, so no roles have access to all features.|
+|04   |Uploaded files and user input cant run in another users browser.   |Evidence, notes   |File upload checks (real type, size, download as attachment), input validation and output coding against XSS, so that only shows up as plain text and never run as code.  |
+|05   |Secrets, credentials and internal details never appear in code, logs or error messages.   |Secrets, password hashes, session IDs   |Passwords and keys kept in environment variables, never in code or Git, error pages show only a reference ID and not internal details, libraries scanned for known vulnerabilities.  |
