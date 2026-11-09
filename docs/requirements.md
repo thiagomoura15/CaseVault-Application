@@ -25,12 +25,38 @@ The following requirements are taken from the brief:
 * **Case manager** - Northbridge case managers will be able to assign analysts, view all cases, change case status and approve reports. 
 * **Auditor/Administrator** - Northbridge Administrator will be able to review security events, account activity in the audit log, check system health and disable accounts without automatically having access to all the evidence content.
 
-## Scope
+## Scope:
 In scope: the nine functional requirements above for four roles, deployed locally in Docker using synthetic data only.
 
 Out of scope: real client data, live malware, MFA, email notifications, mobile apps.
 
-## Assumptions
-- One Northbridge deployment serving several client organisations.
+## Assumptions:
+- One Northbridge deployment will serve several client organisations.
 - Client users belong to their own organisation; analysts, case managers and auditors are Northbridge staff.
-- Staff are trusted but their actions are monitored (audit log).
+- Staff are trusted but their actions are monitored through the audit log.
+
+## Asset register:
+Key property uses the CIA triad: C = confidentiality, I = integrity, A = availability.
+| Asset | Classification | Key property | Why it matters |
+| --- | --- | --- | --- |
+| Evidence files | Restricted | C, I| Contains client private incident data. If leaked, the client can be harmed and if altered then the investigation can no longer be trusted. |
+| Case notes and findings         | Restricted         | C     | Eplains how a client was attacked and where they are weak, which an attack would want to know.                                                                                   |
+| Case details (title, category, serverity, status, owner) | Confidential         | C, I     | Knowing a client had an incident is still sensitive. a wrong serverity or status will mean the case is mishandled.                                                                                    |
+| Remediation report                                  | Confidential         | I     | Clients will follow this, so it needs to be correct and approved before the see it.                                                                                    |
+| Password hashes                                                    | Restricted         | C     | If attackers steal this then they can crack them on their on computers and login as a user.                                                                                  |
+| Session IDs                                                    | Restricted         | C     | Whoever has a valid session ID will be logged in as that user without needing the password.                                                                                    |
+| Secrets (database password)                                                    | Restricted         | C     | The database password can unlock all of CaseVault's data at once.                                                                                    |
+| Audit log | Internal | I, A | To prove who did what and when, if anyone can change or delete it, it proves nothing.|
+| Source code and dependencies          | Internal        | I    | if an attacker changes the code or library in use, they can switch off every other security control.                                                                                    |
+
+## Users and Trust Levels:
+
+|User   |Trust  |Allowed   |Not allowed   |
+|---|---|---|---|
+|Client user   |Low (External) |create incidents, upload authorised evidence,view their own organisation’s cases and approved reports.  |See other organisation cases, read analyst notes, change status or case assignement, see audit log.   |
+|Security analyst   |Medium (Staff)   |Work on assigned cases: view, add notes and remediation, upload.   |Open cases not assigned to them, approve reports, manage accounts.  |
+|Case manager   |High (Staff)   |See all cases, assign analysts, change status, approve reports.  |Edit or delete audit records, disable accounts, alter evidence files.    |
+|Auditor/Administrator   |Nigh (Seperate job)   |Read audit logs, disable accounts.   |Read evidence or notes, edit the audit log.   |
+|Anonymous visitor   |None   |See login page.   |Access anything else.   |
+|Attacker with stolen login   |Gained Victim's Rights  |Whatever the victims role allows them to do.   |Keep access after the account is disabled.    |
+
