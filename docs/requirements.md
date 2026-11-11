@@ -73,3 +73,20 @@ These objectives describe the security goals CaseVault will meet. Each one links
 |O3  |Auditors can review acitivty without reading any evidence content.   |Evidence, Audit log   |Authorisation with Seperation of jobs, so no roles have access to all features.|
 |O4   |Uploaded files and user input cant run in another users browser.   |Evidence, notes   |File upload checks (real type, size, download as attachment), input validation and output coding against XSS, so that only shows up as plain text and never run as code.  |
 |O5   |Secrets, credentials and internal details never appear in code, logs or error messages.   |Secrets, password hashes, session IDs   |Passwords and keys kept in environment variables, never in code or Git, error pages show only a reference ID and not internal details, libraries scanned for known vulnerabilities.  |
+
+## Security requirements:
+
+|ID   |Requirement   |OWASP ASVS 5.0 chapter |Verified by   |
+|---|---|---|---|
+|SR-01   |Password only stored as BCrypt or Argon2id hashes.   |V6 Authentication  |Code review and databse check.   |
+|SR-02   |Every case, note, file and report loook up checks organisation and case assignment server side.    |V8 Authorisation   |Access tests    |
+|SR-03   |Uploads - PDF,PNG,JPG,TXT only, max 10 MB, type checked, random stored names.   |V5 File Handling   |Upload tests   |
+|SR-04|Account lockout after 5 failures (push goal).   |V6 Authentication   |Test    |
+|SR-05   |Security events are audited without secrets and cannot be edited or deleted through app.|V16 Security Logging and Error Handling   |Tests, Code review   |
+|SR-06   |Auditors cannot access evidence or notes.   |V8 Authorisation   |Test   |
+|SR-07   |No secrets in source code oe Git history.  |V13 Configuration   |Gitleaks   |
+|SR-08   |Sessions have 15 minute idle timeout, HttpOnly so no javascript can be read, secure only through https, same site cookie to help stop Cross Site Request Forgery (CSRF), new id at login , logging out closes session on server and the browser.    |V7 Session Management   |Tests, manual check   |
+|SR-09   |Server side input validation, output encoding and CSRF tokens on every form.   |V1 Encoding and Sanitisation, V2 Validation   |Tests, ZAP (tools that scan and produce report)   |
+|SR-10   |Owner and status fields are set by the server and never bound from forms.   |V8 Authorisation  |Test (MC-03)   |
+|SR-11   |Errors show a generic message and reference ID only   |V16 Security Logging and Error Handling   |Test, ZAP   |
+|SR-12   |No dependency with a known critical vulnerability   |V15 Secure Coding and Architecture   |Dependency-Check   |
