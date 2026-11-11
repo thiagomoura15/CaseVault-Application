@@ -90,3 +90,21 @@ These objectives describe the security goals CaseVault will meet. Each one links
 |SR-10   |Owner and status fields are set by the server and never bound from forms.   |V8 Authorisation  |Test (MC-03)   |
 |SR-11   |Errors show a generic message and reference ID only   |V16 Security Logging and Error Handling   |Test, ZAP   |
 |SR-12   |No dependency with a known critical vulnerability   |V15 Secure Coding and Architecture   |Dependency-Check   |
+
+## Traceability table:
+
+| Objective | Misuse case | Requirement | Test / evidence (planned) |
+| --- | --- | --- | --- |
+| O1 | MC-01| SR-02 | clientCannotViewOtherOrgCase (expects 404) |
+| O1 | MC-02 | SR-02 | analystCannotViewUnassignedCase (expects 404) |
+| O1 | MC-03  | SR-10 | extraOrgIdFieldIsIgnored |
+| O1 | MC-04  | SR-02 | clientCannotAssignAnalyst (expects 403) |
+| O4 | MC-05  | SR-09 | scriptInNoteIsShownAsText; ZAP scan |
+| O1 | MC-06  | SR-09 | sqlInjectionInSearchReturnsNothingExtra |
+| O4 | MC-07 | SR-03 | htmlRenamedAsPdfIsRejected |
+| O5 | MC-08 | SR-07 | Gitleaks report in CI |
+| O2, O5 | MC-09 | SR-12 | Dependency-Check report in CI |
+| O2 | MC-10 | SR-05 | noDeleteEndpointForAuditEvents; code review |
+| O5 | MC-11  | SR-11 | errorPageHidesStackTrace; ZAP scan |
+| O1 | MC-12 | SR-01, SR-04 | loginFailureMessagesAreIdentical; database check of hashes |
+| O1 | MC-13 | SR-05 | caseViewIsAudited (residual risk accepted) |

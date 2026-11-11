@@ -1,0 +1,26 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Case Vault Threat Model ",
+    "owner": "Thiago",
+    "description": "Case vault is a web application for managing investigation cases and evidences for multiple organisations. It is a single spring boot application with server rendered thymeleaf pages and postgreSQL database and a file store for uploaded evidences. Users are client users who are able to see their upload and see their own organisations cases, staff like case manager and analysts and finally auditors. Any security actions are recorded in an append only audit log. All client organisations date are held in one database, so tenant seperation is enforced in the application by the Access policy. ",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 1,
+        "title": "CaseVault data flow",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": []
+      }
+    ],
+    "diagramTop": 2,
+    "reviewer": "",
+    "threatTop": 0
+  }
+}
