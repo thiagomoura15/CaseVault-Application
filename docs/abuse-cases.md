@@ -1,4 +1,4 @@
-## Misuse cases:
+# Misuse cases:
 These are some external and internal misuse cases of the application.
 |ID   |Misuser does   |Threatens   |Control   |Expected Result   |
 |---|---|---|---|---|

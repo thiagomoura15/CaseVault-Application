@@ -16,7 +16,1922 @@
         "placeholder": "New STRIDE diagram description",
         "thumbnail": "./public/content/images/thumbnail.stride.jpg",
         "version": "2.6.2",
-        "cells": []
+        "cells": [
+          {
+            "position": {
+              "x": -417.5,
+              "y": -80
+            },
+            "size": {
+              "width": 210,
+              "height": 120
+            },
+            "attrs": {
+              "label": {
+                "text": "Tenant Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "5f58c12d-c66c-444f-9670-c7829513a02a",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Tenant Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "0b0df4e9-a2f7-4051-95c5-c3b6e87ce4cb",
+                "5bdf701d-a742-48d9-ba59-425dfdfd5365"
+              ],
+              "containedElements": [
+                "09490043-603e-4ab3-8db3-275e78288302"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": -387.5,
+              "y": -50
+            },
+            "size": {
+              "width": 150,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Client User"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "da2b5d75-d884-463c-9009-3dd20d180e48"
+                },
+                {
+                  "group": "right",
+                  "id": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f1a9a56e-7952-458c-8ff7-b4171fbae35a"
+                },
+                {
+                  "group": "left",
+                  "id": "88e1494c-7af3-47b7-95ac-c5a8c46452de"
+                }
+              ]
+            },
+            "id": "09490043-603e-4ab3-8db3-275e78288302",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Client User",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": -387.5,
+              "y": 203
+            },
+            "size": {
+              "width": 150,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Analyst"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "da2b5d75-d884-463c-9009-3dd20d180e48"
+                },
+                {
+                  "group": "right",
+                  "id": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f1a9a56e-7952-458c-8ff7-b4171fbae35a"
+                },
+                {
+                  "group": "left",
+                  "id": "88e1494c-7af3-47b7-95ac-c5a8c46452de"
+                }
+              ]
+            },
+            "id": "b3322f80-f738-41ef-82f6-e675e1d76b91",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Analyst",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            },
+            "children": [
+              "e9574441-4877-40e6-9391-825c5bf44a65"
+            ]
+          },
+          {
+            "position": {
+              "x": -387.5,
+              "y": 483
+            },
+            "size": {
+              "width": 150,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Case manager"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "da2b5d75-d884-463c-9009-3dd20d180e48"
+                },
+                {
+                  "group": "right",
+                  "id": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f1a9a56e-7952-458c-8ff7-b4171fbae35a"
+                },
+                {
+                  "group": "left",
+                  "id": "88e1494c-7af3-47b7-95ac-c5a8c46452de"
+                }
+              ]
+            },
+            "id": "74f2ad47-0471-447e-913a-f909b9b8a080",
+            "zIndex": 3,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Case manager",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            },
+            "children": [
+              "92df9702-8f8d-4fd0-ba0b-a1a78f812cf4"
+            ]
+          },
+          {
+            "position": {
+              "x": -387.5,
+              "y": 738
+            },
+            "size": {
+              "width": 150,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Auditor/Administrator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "da2b5d75-d884-463c-9009-3dd20d180e48"
+                },
+                {
+                  "group": "right",
+                  "id": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f1a9a56e-7952-458c-8ff7-b4171fbae35a"
+                },
+                {
+                  "group": "left",
+                  "id": "88e1494c-7af3-47b7-95ac-c5a8c46452de"
+                }
+              ]
+            },
+            "id": "e3108aec-1030-40dd-9ec8-b324dd50a489",
+            "zIndex": 4,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Auditor/Administrator",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Role Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Role Boundary"
+            ],
+            "id": "52f1a56a-814b-496c-be60-d83cc3b2985f",
+            "source": {
+              "x": -410,
+              "y": 80
+            },
+            "target": {
+              "x": -230,
+              "y": 80
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Role Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Role Boundary"
+            ],
+            "id": "ffba1106-5dd0-43bf-bafe-89d4e85fcef8",
+            "source": {
+              "x": -390,
+              "y": 380
+            },
+            "target": {
+              "x": -220,
+              "y": 380
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Role Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Role Boundary"
+            ],
+            "id": "6a9bd316-ccd1-4330-b415-839727799671",
+            "source": {
+              "x": -400,
+              "y": 640
+            },
+            "target": {
+              "x": -230,
+              "y": 640
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Login, notes, evidence uploads (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Login, notes, evidence uploads (HTTPS)"
+            ],
+            "id": "65e1a8e6-d75f-4b36-966b-89b7415e45ee",
+            "source": {
+              "cell": "b3322f80-f738-41ef-82f6-e675e1d76b91",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "target": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "85c9bef3-e7ac-4c17-9360-da2724d26836"
+            },
+            "vertices": [
+              {
+                "x": 250,
+                "y": 290
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Assigned cases, notes, evidence (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Assigned cases, notes, evidence (HTTPS)"
+            ],
+            "id": "d26018cb-7ab4-4ba3-829b-b9f8ea9355de",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "85c9bef3-e7ac-4c17-9360-da2724d26836"
+            },
+            "target": {
+              "cell": "b3322f80-f738-41ef-82f6-e675e1d76b91",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "vertices": [
+              {
+                "x": 160,
+                "y": 340
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Internet Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Internet Boundary"
+            ],
+            "id": "c7a6ae65-5792-4040-97c2-1305ded7b149",
+            "source": {
+              "x": -130,
+              "y": -140
+            },
+            "target": {
+              "x": -130,
+              "y": 890
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Login, assign analysts, change status (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Login, assign analysts, change status (HTTPS)"
+            ],
+            "id": "293b27f3-8fbb-4545-b77d-4cdfde195702",
+            "source": {
+              "cell": "74f2ad47-0471-447e-913a-f909b9b8a080",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "target": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "85c9bef3-e7ac-4c17-9360-da2724d26836"
+            },
+            "vertices": [
+              {
+                "x": 120,
+                "y": 420
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "All cases, notes, evidence (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "All cases, notes, evidence (HTTPS)"
+            ],
+            "id": "5cec7965-16a1-475c-b6f1-0747298ca1f4",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "85c9bef3-e7ac-4c17-9360-da2724d26836"
+            },
+            "target": {
+              "cell": "74f2ad47-0471-447e-913a-f909b9b8a080",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "vertices": [
+              {
+                "x": 200,
+                "y": 490
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Login, audit log searches (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Login, audit log searches (HTTPS)"
+            ],
+            "id": "979c3114-2781-45f6-ac9d-a700bb27a7d5",
+            "source": {
+              "cell": "e3108aec-1030-40dd-9ec8-b324dd50a489",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "target": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "e9cdb729-4a94-4c21-b838-41f8f86f1293"
+            },
+            "vertices": [
+              {
+                "x": 220,
+                "y": 610
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Own org’s cases, downloads (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "5f58c12d-c66c-444f-9670-c7829513a02a"
+              ]
+            },
+            "labels": [
+              "Own org’s cases, downloads (HTTPS)"
+            ],
+            "id": "0b0df4e9-a2f7-4051-95c5-c3b6e87ce4cb",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "b141066b-d4a5-4a72-85f9-0a863331abf1"
+            },
+            "target": {
+              "cell": "09490043-603e-4ab3-8db3-275e78288302",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "vertices": [
+              {
+                "x": -30,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Login, case views, notes, uploads (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "5f58c12d-c66c-444f-9670-c7829513a02a"
+              ]
+            },
+            "labels": [
+              "Login, case views, notes, uploads (HTTPS)"
+            ],
+            "id": "5bdf701d-a742-48d9-ba59-425dfdfd5365",
+            "source": {
+              "cell": "09490043-603e-4ab3-8db3-275e78288302",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "target": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "b141066b-d4a5-4a72-85f9-0a863331abf1"
+            },
+            "vertices": [
+              {
+                "x": -90,
+                "y": 100
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Audit log only (HTTPS)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Audit log only (HTTPS)"
+            ],
+            "id": "c18f1b88-3b14-4509-9587-3fa8118697af",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "e9cdb729-4a94-4c21-b838-41f8f86f1293"
+            },
+            "target": {
+              "cell": "e3108aec-1030-40dd-9ec8-b324dd50a489",
+              "port": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+            },
+            "vertices": [
+              {
+                "x": 270,
+                "y": 700
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Supply Chain Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Supply Chain Boundary"
+            ],
+            "id": "dbced070-62f1-40c0-925f-d36cdcea2e82",
+            "source": {
+              "x": 335,
+              "y": -110
+            },
+            "target": {
+              "x": 770,
+              "y": -110
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Build and deploy",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Build and deploy"
+            ],
+            "id": "acf6975f-aebc-4359-a96c-8436b75a9e7b",
+            "source": {
+              "cell": "30538f67-84c7-4eb4-bf98-f59ffb259c96",
+              "port": "f1a9a56e-7952-458c-8ff7-b4171fbae35a"
+            },
+            "target": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "b141066b-d4a5-4a72-85f9-0a863331abf1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Users, cases, notes, audit events (SQL)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Users, cases, notes, audit events (SQL)"
+            ],
+            "id": "8be19949-5ad9-4f91-9ce2-5072fbe77bf2",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "bbc8035a-4b95-42fb-9c98-c724a7377620"
+            },
+            "target": {
+              "cell": "f6a25a79-c172-4aae-9e06-babd4ac01d96",
+              "port": "395c5029-d89d-4e3b-8b37-478ee6c0f2d5"
+            },
+            "vertices": [
+              {
+                "x": 790,
+                "y": 250
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Evidence files",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Evidence files"
+            ],
+            "id": "2a1972a3-ec88-43f1-9dc5-cbb6412c31fb",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "bbc8035a-4b95-42fb-9c98-c724a7377620"
+            },
+            "target": {
+              "cell": "99a1b026-3fed-431f-b77d-609590c48e72",
+              "port": "395c5029-d89d-4e3b-8b37-478ee6c0f2d5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Data Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Data Boundary"
+            ],
+            "id": "b3250deb-e060-41cd-ab69-2b4174e1630f",
+            "source": {
+              "x": 880,
+              "y": -60
+            },
+            "target": {
+              "x": 880,
+              "y": 710
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log entries",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Log entries"
+            ],
+            "id": "5b4b1038-8da3-48e1-8bf7-fa8dc2c4ce0d",
+            "source": {
+              "cell": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+              "port": "bbc8035a-4b95-42fb-9c98-c724a7377620"
+            },
+            "target": {
+              "cell": "64b9a63f-4560-44ac-b6f0-49c208cc95ed",
+              "port": "395c5029-d89d-4e3b-8b37-478ee6c0f2d5"
+            },
+            "vertices": [
+              {
+                "x": 800,
+                "y": 460
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 470,
+              "y": 293
+            },
+            "size": {
+              "width": 150,
+              "height": 150
+            },
+            "attrs": {
+              "text": {
+                "text": "CaseVault Web App"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b141066b-d4a5-4a72-85f9-0a863331abf1"
+                },
+                {
+                  "group": "right",
+                  "id": "bbc8035a-4b95-42fb-9c98-c724a7377620"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e9cdb729-4a94-4c21-b838-41f8f86f1293"
+                },
+                {
+                  "group": "left",
+                  "id": "85c9bef3-e7ac-4c17-9360-da2724d26836"
+                }
+              ]
+            },
+            "id": "4e950786-50c7-4f2e-9a69-637a30b1cd1b",
+            "zIndex": 11,
+            "data": {
+              "type": "tm.Process",
+              "name": "CaseVault Web App",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 970,
+              "y": 90.00000000000009
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "PostgreSQL"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "20a1b6c8-5186-4a72-9914-a7887865ec7e"
+                },
+                {
+                  "group": "right",
+                  "id": "e9050de5-2add-487e-9129-b129d714dd7f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0390cb88-79fe-48c6-a550-3c87127a2d95"
+                },
+                {
+                  "group": "left",
+                  "id": "395c5029-d89d-4e3b-8b37-478ee6c0f2d5"
+                }
+              ]
+            },
+            "id": "f6a25a79-c172-4aae-9e06-babd4ac01d96",
+            "zIndex": 12,
+            "data": {
+              "type": "tm.Store",
+              "name": "PostgreSQL",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 970,
+              "y": 338
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Evidence file store"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "20a1b6c8-5186-4a72-9914-a7887865ec7e"
+                },
+                {
+                  "group": "right",
+                  "id": "e9050de5-2add-487e-9129-b129d714dd7f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0390cb88-79fe-48c6-a550-3c87127a2d95"
+                },
+                {
+                  "group": "left",
+                  "id": "395c5029-d89d-4e3b-8b37-478ee6c0f2d5"
+                }
+              ]
+            },
+            "id": "99a1b026-3fed-431f-b77d-609590c48e72",
+            "zIndex": 13,
+            "data": {
+              "type": "tm.Store",
+              "name": "Evidence file store",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": 970,
+              "y": 530
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Application Logs"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "20a1b6c8-5186-4a72-9914-a7887865ec7e"
+                },
+                {
+                  "group": "right",
+                  "id": "e9050de5-2add-487e-9129-b129d714dd7f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0390cb88-79fe-48c6-a550-3c87127a2d95"
+                },
+                {
+                  "group": "left",
+                  "id": "395c5029-d89d-4e3b-8b37-478ee6c0f2d5"
+                }
+              ]
+            },
+            "id": "64b9a63f-4560-44ac-b6f0-49c208cc95ed",
+            "zIndex": 14,
+            "data": {
+              "type": "tm.Store",
+              "name": "Application Logs",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 455,
+              "y": -250
+            },
+            "size": {
+              "width": 180,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Developer/Github CI"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "da2b5d75-d884-463c-9009-3dd20d180e48"
+                },
+                {
+                  "group": "right",
+                  "id": "bb8508bb-3c13-4d81-91a0-08dffca34c87"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f1a9a56e-7952-458c-8ff7-b4171fbae35a"
+                },
+                {
+                  "group": "left",
+                  "id": "88e1494c-7af3-47b7-95ac-c5a8c46452de"
+                }
+              ]
+            },
+            "id": "30538f67-84c7-4eb4-bf98-f59ffb259c96",
+            "zIndex": 15,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Developer/Github CI",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          }
+        ]
       }
     ],
     "diagramTop": 2,
