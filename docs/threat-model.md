@@ -12,6 +12,33 @@
 
     e = Elevation of privilege - accessing things your role isn't allowed.
 
+## Risk scoring scale
+
+Each threat is scored for likelihood and impact from 1 to 3. Risk = Likelihood × Impact.
+
+| Score | Likelihood | Impact |
+|---|---|---|
+| 1 | Unlikely | Minor |
+| 2 | Possible | Moderate |
+| 3 | Likely | Severe |
+
+### Risk Matrix
+
+| Likelihood \ Impact | 1 Minor | 2 Moderate | 3 Severe |
+|---|---|---|---|
+| **3 Likely** | 3 Low | 6 Med | 9 High |
+| **2 Possible** | 2 Low | 4 Med | 6 Med |
+| **1 Unlikely** | 1 Low | 2 Low | 3 Low |
+
+Risk bands: 1–3 Low, 4–6 Medium, 9 High.
+
+## Data Flow Diagram for CaseVault
+
+![CaseVault DFD](casevault-dfd.png)
+
+# Thread Model:
+
+List of threats found when applying STRIDE to each element of the data flow diagram with their risk score and response and control to each threat.
 
 | Threat | DFD element | STRIDE | Likelihood | Impact | Risk | Response | Control | Req |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -35,4 +62,8 @@
 | HTML file renamed .pdf and uploaded | Client user -> app; Evidence store | T | 2 | 3 | 6 Med | Mitigate | Tika content check; download as attachment | SR-03 |
 | Database password committed to Git | Developer / GitHub CI (supply chain) | I | 2 | 3 | 6 Med | Mitigate | Environment variables; Gitleaks | SR-07 |
 
-Case manager misuses access to all cases, this was accepted as the role will need access to this feature, so it cannot be blocked or disabled. But with the Audit log, Auditors are able to spot this misuse and deal with it accordingly. 
+### Reasoning:
+
+Case manager misuses access to all cases, this was accepted as this role will need access to this feature on the CaseVault application , so it cannot be blocked or disabled. But with the Audit log, Auditors are able to spot this misuse and deal with it accordingly. 
+
+Storing clients personal contact details, this is eliminate as this CaseVault does not need any users personal details to manage or address cases. so it doesnt collect them (data minimisation). Data that is never stored, cannot be stolen. 

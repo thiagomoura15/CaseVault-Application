@@ -36,6 +36,9 @@ Out of scope: real client data, live malware, MFA, email notifications, mobile a
 - Staff are trusted but their actions are monitored through the audit log.
 
 ## Asset register:
+
+What CaseVault needs to protect, how sensitive each asset is and what part of theCIA triad matter most for each asset. 
+
 Key property uses the CIA triad: C = confidentiality, I = integrity, A = availability.
 | Asset | Classification | Key property | Why it matters |
 | --- | --- | --- | --- |
@@ -76,6 +79,8 @@ These objectives describe the security goals CaseVault will meet. Each one links
 
 ## Security requirements:
 
+Turns each objective into specific, testable requirements that each link to an OWASP ASVS chapter (industry standard checklist for what secure web application should do) and how each one will be verified.
+
 |ID   |Requirement   |OWASP ASVS 5.0 chapter |Verified by   |
 |---|---|---|---|
 |SR-01   |Password only stored as BCrypt or Argon2id hashes.   |V6 Authentication  |Code review and databse check.   |
@@ -90,8 +95,11 @@ These objectives describe the security goals CaseVault will meet. Each one links
 |SR-10   |Owner and status fields are set by the server and never bound from forms.   |V8 Authorisation  |Test (MC-03)   |
 |SR-11   |Errors show a generic message and reference ID only   |V16 Security Logging and Error Handling   |Test, ZAP   |
 |SR-12   |No dependency with a known critical vulnerability   |V15 Secure Coding and Architecture   |Dependency-Check   |
+|SR-13   |Disabling an account immediately will end all of its active sessions and blocks new logins.|V7 Session Management   |Test   |
 
 ## Traceability table:
+
+Links each objective to the misuse case that threaten it, the requirement then prevents this. Then the test will prove it.
 
 | Objective | Misuse case | Requirement | Test / evidence (planned) |
 | --- | --- | --- | --- |
@@ -108,3 +116,4 @@ These objectives describe the security goals CaseVault will meet. Each one links
 | O5 | MC-11  | SR-11 | errorPageHidesStackTrace; ZAP scan |
 | O1 | MC-12 | SR-01, SR-04 | loginFailureMessagesAreIdentical; database check of hashes |
 | O1 | MC-13 | SR-05 | caseViewIsAudited (residual risk accepted) |
+| O1 | MC-14 | SR-13 | disabledAccountSessionIsEnded |

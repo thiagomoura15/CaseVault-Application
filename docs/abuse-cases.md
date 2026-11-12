@@ -1,5 +1,6 @@
 # Misuse cases:
-These are some external and internal misuse cases of the application.
+These are some external and internal misuse cases for CaseVault. Which describes ways attackers or insiders can try to misuse CaseVault, controls that stop each one and the expected system response.
+
 |ID   |Misuser does   |Threatens   |Control   |Expected Result   |
 |---|---|---|---|---|
 |MC-01   |Client changes the case ID in the URL to another case that is owned by an organisation they are not in.  |O1   |Before running the case, the access policy will compare the cases organisation with the user that is logged in.   |404 so it will look like the case doesnt exist so attacker will learn nothing. CASE_ACCESS_DENIED audited in the log.  |
@@ -15,3 +16,24 @@ These are some external and internal misuse cases of the application.
 |MC-11        |Forced error to read a stack trace.   |O5   |Errors do not show full details just refernce ID as full details only go to server log.    |The user will only see the reference ID, which matches to log entry.   |
 |MC-12        |Automated password guessing and username probing.   |O1   |Wrong username or password will give the same message, BCrypt makes each password check slow.   |Attacker wont be able to tell if the username exists and each guest will take time.   |
 |MC-13        |Case manager browses every clients cases without need.   |O1   |All case views will be written in the audit log with who and when.   |Their jobs need this access so it cant be blocked but as it is being logged, auditors can spot the misuse.   |
+|MC-14   |Attacker keeps using a stolen login after the account has been disabled.   |O1   |Disabling an account will end all its active sessions and blocks new logins.   |The attacker's next request is sent to the login page and they cannot log back in. The account disable is audited.   |
+
+## Detailed Misuse Cases:
+### MC-01: Cross tenant case access
+Misuser - a logged in client user from organisation A who wants to harm or wants to find out about other clients organisations.
+
+Scenario - while viewing their case in /cases/40, the user notices they can change the case number in the url and changes it to /cases/43, which belongs to organisation B. They keep trying other numbers to see what they can access.
+
+System response - Before returning any case to the user, AccessPolicy checks if the case belongs to the logged in users organisation. So because the current user is not with organisation B, the request will the be rejected with a 404 Not found error and not 403 forbidden so tat attackers dont know if there is actual a case or not. all of these attempts will be recorded on the audit log as Case_Access_Denied with the user, the case ID and the time, so repeated probing is visible to the auditors. 
+
+Links - Threaten O1, Controlled by SR-02, verified by the test clientCannotViewOtherOrgCase.
+
+### MC-13: Case manager browsing without need
+
+Misuser - A case manager at Northbridge, a trusted insider with their role allowing them to view every clients cases. 
+
+Scenario - Out of curiosity, malicious intent or personal gain, the case manager opens and reads cases that they have no reason to look at which include well known client incidents. 
+
+System response - the system cant block this as viewing the cases is apart of the role job. instead of blocking this feature, all case views will be recorded in the audit log with who viewed which case and when. Auditors can then review the logs and spot the misuse of somoone opening to many cases that there not supposed there not managing. 
+
+Links - Threaten O1, controlled by SR-05, verified by the test caseViewIsAudited.
