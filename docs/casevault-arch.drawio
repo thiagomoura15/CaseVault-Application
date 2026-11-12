@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="bLB_9DpcgcyFvXHfv_A5">
+    <mxGraphModel dx="1931" dy="999" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCE5FF;" value="" vertex="1">
+          <mxGeometry height="940" width="990" x="-80" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-28" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-29" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.164;exitY=0.991;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-30" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.843;exitY=1.002;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="460" width="760" x="50" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-6" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Browser (HTML)&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Client, Analyst, Case manager, Auditor&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="320" x="270" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-14" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;flowAnimation=0;" target="IjuRPeTxrO7DvFcfcNAj-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Reverse Proxy (Caddy)&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;TLS termination (HTTPS encryption), redirects HTTP to HTTPS&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="320" x="270" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-3" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="100" y="159" as="sourcePoint" />
+            <mxPoint x="740" y="159" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=11;" value="1st Boundary - Untrsusted internet, HTTPS only&amp;nbsp;" vertex="1">
+          <mxGeometry height="30" width="260" x="100" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-15" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-8" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;font color=&quot;#000000&quot;&gt;&lt;span style=&quot;caret-color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;&lt;b&gt;Security filter chain&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;&lt;span style=&quot;caret-color: rgb(0, 0, 0);&quot;&gt;Rate limit, authentication, session, CSRF, security headers&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="680" x="90" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-16" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;b&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Controllers and Thymeleaf views&lt;/span&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;HtTTP to Java, Validate input DTO&#39;s (bean validation), escape all output (th:text)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="680" x="90" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-18" edge="1" parent="1" source="IjuRPeTxrO7DvFcfcNAj-10" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="IjuRPeTxrO7DvFcfcNAj-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Services and AccessPolicy&lt;/b&gt;&lt;/span&gt;&lt;div&gt;Role and organisation check on every record (404 if not allowed)&amp;nbsp;&lt;/div&gt;&lt;div&gt;CaseService, EvidenceService (Tika, SHA-256), AuditService&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="680" x="90" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontStyle=1" value="Spring Boot Application" vertex="1">
+          <mxGeometry height="30" width="160" x="90" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=10;" value="non-root, read-only container" vertex="1">
+          <mxGeometry height="30" width="150" x="615" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Repositories (Spring Data JPA)&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;parameterised queries only, filtered by org_id&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="680" x="90" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Users, cases, notes, metadata&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Audit - insert-only, hash chain&lt;/font&gt; &amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="50" y="817" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Evidence file store&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;div&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;Docker volume, outside web root&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;random UUID filenames&lt;/span&gt;&amp;nbsp;&amp;nbsp;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="310" y="817" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Application logs&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;div&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;Logback, correlation IDs&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;No password or tokens&lt;/span&gt;&amp;nbsp;&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="570" y="817" as="geometry" />
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-24" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-50" y="790" as="sourcePoint" />
+            <mxPoint x="860" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IjuRPeTxrO7DvFcfcNAj-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=11;" value="2nd Boundary - Internal network&amp;nbsp;" vertex="1">
+          <mxGeometry height="30" width="180" x="-30" y="760" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
