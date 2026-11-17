@@ -12,4 +12,6 @@ public interface UserRepository extends JpaRepository<AppUser, UUID> {
 
     //All users in one organisation
     List<AppUser> findByOrgId(UUID orgId);
+
+    List<AppUser> Role(Role role);
 }
