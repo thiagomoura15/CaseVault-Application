@@ -36,7 +36,7 @@ public class AuditEvent {
 
     //what is was done to and with the id
     private String targetType;
-    private String targetId;
+    private UUID targetId;
 
     //"SUCCESS" or "DENIED"
     @Enumerated(EnumType.STRING)
@@ -54,7 +54,7 @@ public class AuditEvent {
     protected AuditEvent() {}
 
     //public constructor used to record a new event
-    public AuditEvent(UUID actorId, Role actorRole, AuditAction action, String targetType, String targetId, AuditOutcome outcome, String sourceIp, String detail) {
+    public AuditEvent(UUID actorId, Role actorRole, AuditAction action, String targetType, UUID targetId, AuditOutcome outcome, String sourceIp, String detail) {
         this.actorId = actorId;
         this.actorRole = actorRole;
         this.action = action;
@@ -72,12 +72,12 @@ public class AuditEvent {
     public Role getActorRole() {return actorRole;}
     public AuditAction getAction() {return action;}
     public String getTargetType() {return targetType;}
-    public String getTargetId() {return targetId;}
+    public UUID getTargetId() {return targetId;}
     public AuditOutcome getOutcome() {return outcome;}
     public String getSourceIp() {return sourceIp;}
     public String getDetail() {return detail;}
 
     //setter as audit log is insert only and once its been recorded
-    // an event shouldn't be changed through the application (SR-05, MC-10)
+    //an event shouldn't be changed through the application (SR-05, MC-10)
 
 }

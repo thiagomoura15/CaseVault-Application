@@ -33,9 +33,9 @@ public class AppUser {
     //false if account is disable by admin, so user can log in anymore
     private boolean enabled = true;
 
-    //push goal (SR-04), count of failed logins, when lockout ends
-    //private int failedAttempts = 0;
-    //private Instant lockedUntil;
+    //(SR-04), count of failed logins, when lockout ends
+    private int failedAttempts = 0;
+    private Instant lockedUntil;
 
     //When the user last logged in successfully, spot unused accounts,
     // or misuse at weird times
@@ -60,15 +60,18 @@ public class AppUser {
     public Role getRole() {return role;}
     public boolean isEnabled() {return enabled;}
     public Instant getLastLoginAt() {return lastLoginAt;}
+    public int getFailedAttempts() {return failedAttempts;}
+    public Instant getLockedUntil() {return lockedUntil;}
 
-    //setters for things that are able to change
-    //no setters for orgId, username or role,
-    //so that a user cannot be moved to a different Organisation,
-    // or given a higher role by accident
+    //setters for things that are able to change, no setters for orgId, username or role,
+    //so that a user cannot be moved to a different Organisation or given a higher role by accident
+    //setters for failed attemps and locked until, to help prevent brute force attacks
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
     public void setLastLoginAt(Instant lastLoginAt) {
         this.lastLoginAt = lastLoginAt;
     }
+    public void setFailedAttempts(int failedAttempts) {this.failedAttempts = failedAttempts;}
+    public void setLockedUntil(Instant lockedUntil) {this.lockedUntil = lockedUntil;}
 }

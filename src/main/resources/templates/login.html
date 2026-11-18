@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CaseVault - Sign in</title>
+</head>
+<body>
+<h1>CaseVault</h1>
+
+<!-- ?One message for all errors is added by spring after any failed login attempts
+like wrong password, unknown user or disabled account.  -->
+<p th:if="${param.error}">Invalid username or password.</p>
+<p th:if="${param.logout}">You have been logged out.</p>
+
+<!-- th:action adds the hidden CSRF token automatically to the form
+ to prevent any other websites submitting forms to CaseVault-->
+<form th:action="@{/login}" method="post">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+    <button type="submit">Sign in</button>
+</form>
+</body>
+</html>
