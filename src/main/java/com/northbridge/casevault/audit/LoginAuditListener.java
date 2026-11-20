@@ -13,7 +13,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.stereotype.Component;
 
 //writes logins, failed logins and logouts to the audit log,
-//spring calls each EventListener
+//spring will call each EventListener
 @Component
 public class LoginAuditListener {
 

@@ -7,11 +7,9 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-//this class, is used to fetch user from database,
+//this class is used to load users from database,
 //to check if it matches the users inputs in login page
 
-//Service will create this class at start up and look after it
-//implements UserDetailsService which is used to look up users
 @Service
 public class DbUserDetailsService implements UserDetailsService {
     private final UserRepository users;

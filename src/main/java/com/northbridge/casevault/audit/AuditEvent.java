@@ -6,6 +6,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 //creates this AuditEvent table if there isn't one already
+//each object will be an audit log entry
+
 @Entity
 public class AuditEvent {
 

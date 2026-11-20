@@ -3,8 +3,9 @@ package com.northbridge.casevault.organisation;
 import jakarta.persistence.*;
 import java.util.UUID;
 
+//Creates table Organisation if there isn't one already
+//Each object will be a organisation that will have access to CaseVault
 
-//Creates table Organisation if there isnt one already
 @Entity
 public class Organisation {
 

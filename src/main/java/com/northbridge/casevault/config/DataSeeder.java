@@ -11,8 +11,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-//Component, is what spring uses to find and create this class automatically when the app start
-//CommandLineRunner, gives this class run() method, then calls this after app starts up
+//This class will fill the database with test organisations and users on start up
+
 @Component
 public class DataSeeder implements CommandLineRunner {
 

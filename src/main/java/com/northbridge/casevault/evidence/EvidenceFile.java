@@ -5,6 +5,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 //creates EvidenceFile table if there isnt one already
+//each object will be one uploaded file's details
+
 @Entity
 public class EvidenceFile {
 

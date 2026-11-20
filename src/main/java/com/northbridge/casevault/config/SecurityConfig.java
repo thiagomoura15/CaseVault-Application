@@ -6,13 +6,16 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
-//Configuration tells spring to read this class at startup and run its @Bean methods.
-//without it, the bean below is never created.
+//This class is the security setup which will include
+//password hashing, login/logout rules, sessions and security headers
+
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
-    // @Bean is used to create one shared BCrypt encoder that any class can ask for
+    //@Bean is used to create one shared BCrypt encoder that any class can ask for
     //changed the work factor to 12, to slow down between attempts
     @Bean
     PasswordEncoder passwordEncoder() {

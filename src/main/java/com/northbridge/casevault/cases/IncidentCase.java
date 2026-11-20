@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
-//creates table IncidentCase if there isnt one already
+//creates table IncidentCase if there isn't one already
+//each object will be one reported incident
+
 @Entity
 public class IncidentCase {
 

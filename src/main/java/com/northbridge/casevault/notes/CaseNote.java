@@ -5,7 +5,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 //creates case note table if it doesn't exist
-//for investigation notes and remediation actions
+//each object will be one note for a case
+
 @Entity
 public class CaseNote {
 

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New case</title>
+</head>
+<body>
+<h1>Report a new incident</h1>
+
+<!-- th:object links the form to CreateCaseForm; th:field fills each input in. -->
+<form th:action="@{/cases}" th:object="${form}" method="post">
+    <p><label for="title">Title</label><br>
+        <input id="title" type="text" th:field="*{title}" maxlength="200" required>
+        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span></p>
+
+    <p><label for="description">Description</label><br>
+        <textarea id="description" th:field="*{description}" rows="6" maxlength="5000" required></textarea>
+        <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span></p>
+
+    <p><label for="category">Category</label><br>
+        <select id="category" th:field="*{category}">
+            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+        </select></p>
+
+    <p><label for="severity">Severity</label><br>
+        <select id="severity" th:field="*{severity}">
+            <option th:each="sev : ${severities}" th:value="${sev}" th:text="${sev}"></option>
+        </select></p>
+
+    <button type="submit">Create case</button>
+</form>
+<p><a th:href="@{/cases}">Back to cases</a></p>
+</body>
+</html>

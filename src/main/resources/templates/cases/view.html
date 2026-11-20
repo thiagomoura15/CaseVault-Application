@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Case</title>
+</head>
+<body>
+<h1 th:text="${incidentCase.title}">Title</h1>
+<p>Status: <span th:text="${incidentCase.status}"></span></p>
+<p>Severity: <span th:text="${incidentCase.severity}"></span>,
+    category: <span th:text="${incidentCase.category}"></span></p>
+<p>Created: <span th:text="${incidentCase.createdAt}"></span></p>
+<p th:text="${incidentCase.description}"></p>
+
+<!-- Only shown to case managers; the service checks again on the server. -->
+<div th:if="${isManager}">
+    <h2>Manage case</h2>
+    <form th:action="@{/cases/{id}/assign(id=${incidentCase.id})}" method="post">
+        <label for="analystId">Assign analyst</label>
+        <select id="analystId" name="analystId">
+            <option th:each="a : ${analysts}" th:value="${a.id}" th:text="${a.username}"
+                    th:selected="${a.id == incidentCase.assignedAnalystId}"></option>
+        </select>
+        <button type="submit">Assign</button>
+    </form>
+    <form th:action="@{/cases/{id}/status(id=${incidentCase.id})}" method="post">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                    th:selected="${s == incidentCase.status}"></option>
+        </select>
+        <button type="submit">Update status</button>
+    </form>
+</div>
+
+<p><a th:href="@{/cases}">Back to cases</a></p>
+</body>
+</html>

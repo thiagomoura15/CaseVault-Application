@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
+//Creates AppUser table if there isnt one
+//Each object will be a user who is allowed to log in to CaseVault
 
 @Entity
 public class AppUser {
