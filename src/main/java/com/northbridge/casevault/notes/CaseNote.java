@@ -45,6 +45,7 @@ public class CaseNote {
         this.authorID = authorID;
         this.kind = kind;
         this.body = body;
+        this.createdAt = Instant.now();
     }
 
     //getters so other classes can use these values

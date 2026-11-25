@@ -5,6 +5,7 @@ import java.util.UUID;
 import com.northbridge.casevault.audit.AuditAction;
 import com.northbridge.casevault.audit.AuditOutcome;
 import com.northbridge.casevault.audit.AuditService;
+import com.northbridge.casevault.common.BadRequestException;
 import com.northbridge.casevault.common.NotFoundException;
 import com.northbridge.casevault.user.AppUser;
 import com.northbridge.casevault.user.Role;
@@ -55,6 +56,7 @@ public class CaseService {
     public IncidentCase getCaseForUser(UUID caseId, AppUser user) {
         //load the case or give a 404 if no case has the id
         IncidentCase c = cases.findById(caseId).orElseThrow(NotFoundException::new);
+
 
         //check with AccessPolicy whether this user can see the case
         if (!policy.canView(user, c)) {
@@ -114,6 +116,10 @@ public class CaseService {
     public void changeStatus(UUID caseId, CaseStatus status, AppUser user) {
         IncidentCase c = getCaseForUser(caseId, user);
 
+        // Refuse jumps that skip a step, e.g. OPEN straight to CLOSED.
+        if (!c.getStatus().canMoveTo(status)) {
+            throw new BadRequestException();
+        }
         //sets the new status, saves it and then records it
         c.setStatus(status);
         cases.save(c);

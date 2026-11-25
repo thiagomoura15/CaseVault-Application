@@ -1,6 +1,10 @@
 package com.northbridge.casevault.cases;
 
 import java.util.UUID;
+
+import com.northbridge.casevault.notes.AddNoteForm;
+import com.northbridge.casevault.notes.NoteKind;
+import com.northbridge.casevault.notes.NoteService;
 import com.northbridge.casevault.user.AppUser;
 import com.northbridge.casevault.user.CurrentUserService;
 import com.northbridge.casevault.user.Role;
@@ -27,13 +31,15 @@ public class CaseController {
     private final AccessPolicy policy;
     private final CurrentUserService currentUser;
     private final UserRepository users;
+    private final NoteService notes;
 
     public CaseController(CaseService caseService, AccessPolicy policy,
-                          CurrentUserService currentUser, UserRepository users) {
+                          CurrentUserService currentUser, UserRepository users, NoteService notes) {
         this.caseService = caseService;
         this.policy = policy;
         this.currentUser = currentUser;
         this.users = users;
+        this.notes = notes;
     }
 
     //shows the list of cases when the user opens /cases
@@ -78,9 +84,20 @@ public class CaseController {
     //shows one case, the id becomes the end of the address eg /cases/1234
     @GetMapping("/{id}")
     public String view(@PathVariable UUID id, Model model) {
+        return showCase(id, model, new AddNoteForm());
+    }
+
+    //fills in everything the case page needs, used by view and by a failed note.
+    private String showCase(UUID id, Model model, AddNoteForm noteForm) {
         AppUser user = currentUser.get();
         //load the case through the access check and 404 if not allowed
-        model.addAttribute("incidentCase", caseService.viewCase(id, user));
+        IncidentCase c = caseService.viewCase(id, user);
+        model.addAttribute("incidentCase", c);
+        //the notes this user may see, an empty form, and whether to show the form
+        model.addAttribute("notes", notes.listForCase(id, user));
+        model.addAttribute("noteForm", noteForm);
+        model.addAttribute("noteKinds", NoteKind.values());
+        model.addAttribute("canAddNote", policy.canAddNote(user, c));
         //tell the page whether to show the manager controls
         boolean isManager = policy.canManage(user);
         model.addAttribute("isManager", isManager);
@@ -91,6 +108,18 @@ public class CaseController {
         }
         //show templates/cases/view.html.
         return "cases/view";
+    }
+
+    //runs when someone submits a note, shows the page again with errors if the note is invalid
+    @PostMapping("/{id}/notes")
+    public String addNote(@PathVariable UUID id,
+                          @Valid @ModelAttribute("noteForm") AddNoteForm noteForm,
+                          BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            return showCase(id, model, noteForm);
+        }
+        notes.addNote(id, noteForm, currentUser.get());
+        return "redirect:/cases/" + id;
     }
 
     //runs when a manager clicks Assign, to assign an analyst to a case,

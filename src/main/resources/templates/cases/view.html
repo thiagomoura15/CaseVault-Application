@@ -33,6 +33,27 @@
     </form>
 </div>
 
+<!-- Notes: th:text shows user text as plain text, so HTML or scripts in a note can't run. -->
+<h2>Notes</h2>
+<p th:if="${#lists.isEmpty(notes)}">No notes yet.</p>
+<div th:each="n : ${notes}">
+    <p><strong th:text="${n.kind}">NOTE</strong>, <span th:text="${n.createdAt}"></span></p>
+    <p th:text="${n.body}">Note text</p>
+</div>
+
+<!-- Only shown to the assigned analyst and managers; NoteService checks again on the server. -->
+<form th:if="${canAddNote}" th:action="@{/cases/{id}/notes(id=${incidentCase.id})}"
+      th:object="${noteForm}" method="post">
+    <p><label for="kind">Type</label><br>
+        <select id="kind" th:field="*{kind}">
+            <option th:each="k : ${noteKinds}" th:value="${k}" th:text="${k}"></option>
+        </select></p>
+    <p><label for="body">Note</label><br>
+        <textarea id="body" th:field="*{body}" rows="4" maxlength="10000" required></textarea>
+        <span th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></span></p>
+    <button type="submit">Add note</button>
+</form>
+
 <p><a th:href="@{/cases}">Back to cases</a></p>
 </body>
 </html>
