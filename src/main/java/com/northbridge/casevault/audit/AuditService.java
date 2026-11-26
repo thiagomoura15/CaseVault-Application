@@ -31,8 +31,13 @@ public class AuditService {
     //shorter version that takes the user and finds the IP address itself
     public void record(AppUser user, AuditAction action, String targetType,
                        UUID targetId, AuditOutcome outcome) {
-        record(user.getId(), user.getRole(), action, targetType, targetId,
-                outcome, currentIp(), null);
+        record(user, action, targetType, targetId, outcome, null);
+    }
+
+    //same as above with a short detail like a file hash or a rejection reason
+    public void record(AppUser user, AuditAction action, String targetType,
+                       UUID targetId, AuditOutcome outcome, String detail) {
+        record(user.getId(), user.getRole(), action, targetType, targetId, outcome, currentIp(), detail);
     }
 
     //the IP of the request being handled or null outside a web request.

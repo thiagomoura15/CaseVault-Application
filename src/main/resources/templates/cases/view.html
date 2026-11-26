@@ -33,7 +33,7 @@
     </form>
 </div>
 
-<!-- Notes: th:text shows user text as plain text, so HTML or scripts in a note can't run. -->
+<!-- Notes: th:text shows user text as plain text, so HTML or scripts in a note can't run -->
 <h2>Notes</h2>
 <p th:if="${#lists.isEmpty(notes)}">No notes yet.</p>
 <div th:each="n : ${notes}">
@@ -41,7 +41,7 @@
     <p th:text="${n.body}">Note text</p>
 </div>
 
-<!-- Only shown to the assigned analyst and managers; NoteService checks again on the server. -->
+<!-- Only shown to the assigned analyst and managers, NoteService checks again on the server -->
 <form th:if="${canAddNote}" th:action="@{/cases/{id}/notes(id=${incidentCase.id})}"
       th:object="${noteForm}" method="post">
     <p><label for="kind">Type</label><br>
@@ -52,6 +52,24 @@
         <textarea id="body" th:field="*{body}" rows="4" maxlength="10000" required></textarea>
         <span th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></span></p>
     <button type="submit">Add note</button>
+</form>
+
+<!-- Evidence: file names shown with th:text and every link goes through the download check -->
+<h2>Evidence</h2>
+<p th:if="${#lists.isEmpty(evidence)}">No evidence uploaded yet.</p>
+<ul>
+    <li th:each="f : ${evidence}">
+        <a th:href="@{/evidence/{id}(id=${f.id})}" th:text="${f.originalName}">file.pdf</a>
+        (<span th:text="${f.sizeBytes}"></span> bytes, SHA-256 <code th:text="${f.sha256}"></code>)
+    </li>
+</ul>
+
+<!-- enctype="multipart/form-data" is needed for a form that sends a file. -->
+<form th:action="@{/cases/{id}/evidence(id=${incidentCase.id})}" method="post"
+      enctype="multipart/form-data">
+    <label for="file">Upload evidence (PDF, PNG, JPG or TXT, max 10 MB)</label><br>
+    <input id="file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt" required>
+    <button type="submit">Upload</button>
 </form>
 
 <p><a th:href="@{/cases}">Back to cases</a></p>

@@ -2,6 +2,7 @@ package com.northbridge.casevault.cases;
 
 import java.util.UUID;
 
+import com.northbridge.casevault.evidence.EvidenceService;
 import com.northbridge.casevault.notes.AddNoteForm;
 import com.northbridge.casevault.notes.NoteKind;
 import com.northbridge.casevault.notes.NoteService;
@@ -32,14 +33,16 @@ public class CaseController {
     private final CurrentUserService currentUser;
     private final UserRepository users;
     private final NoteService notes;
+    private final EvidenceService evidence;
 
     public CaseController(CaseService caseService, AccessPolicy policy,
-                          CurrentUserService currentUser, UserRepository users, NoteService notes) {
+                          CurrentUserService currentUser, UserRepository users, NoteService notes, EvidenceService evidence) {
         this.caseService = caseService;
         this.policy = policy;
         this.currentUser = currentUser;
         this.users = users;
         this.notes = notes;
+        this.evidence = evidence;
     }
 
     //shows the list of cases when the user opens /cases
@@ -98,6 +101,7 @@ public class CaseController {
         model.addAttribute("noteForm", noteForm);
         model.addAttribute("noteKinds", NoteKind.values());
         model.addAttribute("canAddNote", policy.canAddNote(user, c));
+        model.addAttribute("evidence", evidence.listForCase(id, user));
         //tell the page whether to show the manager controls
         boolean isManager = policy.canManage(user);
         model.addAttribute("isManager", isManager);

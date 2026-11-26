@@ -58,6 +58,7 @@ public class EvidenceFile {
         this.sizeBytes = sizeBytes;
         this.sha256 = sha256;
         this.uploadedBy = uploadedBy;
+        this.uploadedAt = Instant.now();
     }
 
     //getters so other classes can get access to these values
