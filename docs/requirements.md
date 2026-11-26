@@ -22,7 +22,7 @@ The following requirements are taken from the brief:
 
 * **Client User** - clients from different organisations will be able to create incidents, upload authorised evidence and will only be able to view their own organisation’s cases. 
 * **Security analyst** - Northbridge analysts will be able to only investigate cases that are assigned to them, record findings and add remediation actions. 
-* **Case manager** - Northbridge case managers will be able to assign analysts, view all cases, change case status and approve reports. 
+* **Case manager** - Northbridge case managers will be able to assign analysts, view all cases and change case status. Approving reports before clients see them as push goal. 
 * **Auditor/Administrator** - Northbridge Administrator will be able to review security events, account activity in the audit log, check system health and disable accounts without automatically having access to all the evidence content.
 
 ## Scope:
@@ -45,7 +45,7 @@ Key property uses the CIA triad: C = confidentiality, I = integrity, A = availab
 | Evidence files | Restricted | C, I| Contains client private incident data. If leaked, the client can be harmed and if altered then the investigation can no longer be trusted. |
 | Case notes and findings         | Restricted         | C     | Eplains how a client was attacked and where they are weak, which an attack would want to know.                                                                                   |
 | Case details (title, category, serverity, status, owner) | Confidential         | C, I     | Knowing a client had an incident is still sensitive. a wrong serverity or status will mean the case is mishandled.                                                                                    |
-| Remediation report                                  | Confidential         | I     | Clients will follow this, so it needs to be correct and approved before the see it.                                                                                    |
+| Remediation report                                  | Confidential         | I     | Clients will follow this, so it needs to be correct. Manager approval before the client sees it as push goal.                                                                                    |
 | Password hashes                                                    | Restricted         | C     | If attackers steal this then they can crack them on their on computers and login as a user.                                                                                  |
 | Session IDs                                                    | Restricted         | C     | Whoever has a valid session ID will be logged in as that user without needing the password.                                                                                    |
 | Secrets (database password)                                                    | Restricted         | C     | The database password can unlock all of CaseVault's data at once.                                                                                    |
@@ -58,9 +58,9 @@ Each user and their trust level in the application, with what they can and canno
 
 |User   |Trust  |Allowed   |Not allowed   |
 |---|---|---|---|
-|Client user   |Low (External) |create incidents, upload authorised evidence,view their own organisation’s cases and approved reports.  |See other organisation cases, read analyst notes, change status or case assignement, see audit log.   |
+|Client user   |Low (External) |create incidents, upload authorised evidence,view their own organisation’s cases and their reports.  |See other organisation cases, read analyst notes, change status or case assignement, see audit log.   |
 |Security analyst   |Medium (Staff)   |Work on assigned cases: view, add notes and remediation, upload.   |Open cases not assigned to them, approve reports, manage accounts.  |
-|Case manager   |High (Staff)   |See all cases, assign analysts, change status, approve reports.  |Edit or delete audit records, disable accounts, alter evidence files.    |
+|Case manager   |High (Staff)   |See all cases, assign analysts, change status.  |Edit or delete audit records, disable accounts, alter evidence files.    |
 |Auditor/Administrator   |Nigh (Seperate job)   |Read audit logs, disable accounts.   |Read evidence or notes, edit the audit log.   |
 |Anonymous visitor   |None   |See login page.   |Access anything else.   |
 |Attacker with stolen login   |Gained Victim's Rights  |Whatever the victims role allows them to do.   |Keep access after the account is disabled.    |
@@ -86,7 +86,7 @@ Turns each objective into specific, testable requirements that each link to an O
 |SR-01   |Password only stored as BCrypt or Argon2id hashes.   |V6 Authentication  |Code review and databse check.   |
 |SR-02   |Every case, note, file and report loook up checks organisation and case assignment server side.    |V8 Authorisation   |Access tests    |
 |SR-03   |Uploads - PDF,PNG,JPG,TXT only, max 10 MB, type checked, random stored names.   |V5 File Handling   |Upload tests   |
-|SR-04|Account lockout after 5 failures (push goal).   |V6 Authentication   |Test    |
+|SR-04|Account lockout after 5 failures.   |V6 Authentication   |Test    |
 |SR-05   |Security events are audited without secrets and cannot be edited or deleted through app.|V16 Security Logging and Error Handling   |Tests, Code review   |
 |SR-06   |Auditors cannot access evidence or notes.   |V8 Authorisation   |Test   |
 |SR-07   |No secrets in source code oe Git history.  |V13 Configuration   |Gitleaks   |
@@ -104,16 +104,16 @@ Links each objective to the misuse case that threaten it, the requirement then p
 | Objective | Misuse case | Requirement | Test / evidence (planned) |
 | --- | --- | --- | --- |
 | O1 | MC-01| SR-02 | clientCannotViewOtherOrgCase (expects 404) |
-| O1 | MC-02 | SR-02 | analystCannotViewUnassignedCase (expects 404) |
+| O1 | MC-02 | SR-02 | unassignedAnalystCannotViewCase (expects 404) |
 | O1 | MC-03  | SR-10 | extraOrgIdFieldIsIgnored |
 | O1 | MC-04  | SR-02 | clientCannotAssignAnalyst (expects 403) |
-| O4 | MC-05  | SR-09 | scriptInNoteIsShownAsText; ZAP scan |
-| O1 | MC-06  | SR-09 | sqlInjectionInSearchReturnsNothingExtra |
-| O4 | MC-07 | SR-03 | htmlRenamedAsPdfIsRejected |
+| O4 | MC-05  | SR-09 | noteTextIsEscaped, ZAP scan |
+| O1 | MC-06  | SR-09 | sqlInjectionInSearchFindsNothingExtra|
+| O4 | MC-07 | SR-03 | disguisedFileIsRejected|
 | O5 | MC-08 | SR-07 | Gitleaks report in CI |
 | O2, O5 | MC-09 | SR-12 | Dependency-Check report in CI |
-| O2 | MC-10 | SR-05 | noDeleteEndpointForAuditEvents; code review |
-| O5 | MC-11  | SR-11 | errorPageHidesStackTrace; ZAP scan |
-| O1 | MC-12 | SR-01, SR-04 | loginFailureMessagesAreIdentical; database check of hashes |
+| O2 | MC-10 | SR-05 | Code review (no edit or delete endpoint for audit events), manual check of the audit log page |
+| O5 | MC-11  | SR-11 | Manual check of the error page, ZAP scan |
+| O1 | MC-12 | SR-01, SR-04 | wrongPasswordIsRejected, database check of hashes |
 | O1 | MC-13 | SR-05 | caseViewIsAudited (residual risk accepted) |
-| O1 | MC-14 | SR-13 | disabledAccountSessionIsEnded |
+| O1 | MC-14 | SR-13 | manual two-browser test |

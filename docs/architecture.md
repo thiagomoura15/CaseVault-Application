@@ -9,7 +9,7 @@ CaseVault is a layered Spring Boot monolith. one application that is split into 
 - **Security filter chain:** checks login, manages sessions and rejects requests without a valid CSRF token before any application code runs.
 - **Controllers:** translate HTTP into Java only. Form input is bound to DTOs (Data Transfer Object - holds only the fields a user is allowed to input on a form) and validated. Then if a script does somehow get through the output is escaped with `th:text`.
 - **Services:** hold the business rules like client can only see their own org's cases, an analyst can only work on cases assigned to them, etc. AccessPolicy checks organisation, role and case assignment on every request.
-- **Repositories:** fetch data using parameterised queries to prevent SQL injection, always filtered by organisation to prevent returning wrong details.
+- **Repositories:** fetch data using parameterised queries to prevent SQL injection, list and search queries are filtered by organisation and single case lookups are checked by AccessPolicy.
 
 ## Trust boundaries
 
@@ -26,8 +26,8 @@ The application container runs as a non-root user, incase a attacker breaks into
 | Input validation and DTOs | Controller | SR-09, SR-10 |
 | AccessPolicy checks | Service | SR-02, SR-06 |
 | Upload type and size checks | Service | SR-03 |
-| Queries filtered by organisation | Repository | SR-02 |
-| Generic error pages | GlobalExceptionHandler | SR-11 |
+| List and search queries filtered by organisation | Repository | SR-02 |
+| Generic error pages | GlobalErrorHandler | SR-11 |
 | Audit events | AuditService | SR-05 |
-| Ending sessions when an account is disabled | AdminController and session registry | SR-13 |
+| Ending sessions when an account is disabled | AdminService and session registry | SR-13 |
 

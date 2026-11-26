@@ -42,7 +42,7 @@ List of threats found when applying STRIDE to each element of the data flow diag
 
 | Threat | DFD element | STRIDE | Likelihood | Impact | Risk | Response | Control | Req |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Stolen or guessed password is used to log in | Client user -> app | S | 3 | 3 | 9 High | Mitigate | Hashing, generic errors, lockout later | SR-01, SR-04 |
+| Stolen or guessed password is used to log in | Client user -> app | S | 3 | 3 | 9 High | Mitigate | Hashing, generic errors, account lockout| SR-01, SR-04 |
 | Client sets orgId in a form to plant data in another tenant case | CaseVault app (tenant boundary) | T | 2 | 3 | 6 Med | Mitigate | DTOs | SR-10 |
 | Analyst denies changing a case's status | Analyst -> app; Application logs | R | 2 | 2 | 4 Med | Mitigate | Audit with actor and time | SR-05 |
 | Client reads another organisation's case by changing the ID | app -> Client user (tenant boundary) | I | 3 | 3 | 9 High | Mitigate | AccessPolicy | SR-02 |
