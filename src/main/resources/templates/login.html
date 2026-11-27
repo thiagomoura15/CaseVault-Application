@@ -11,6 +11,7 @@
 like wrong password, unknown user or disabled account.  -->
 <p th:if="${param.error}">Invalid username or password.</p>
 <p th:if="${param.logout}">You have been logged out.</p>
+<p th:if="${param.expired}">Your session has ended. Please log in again.</p>
 
 <!-- th:action adds the hidden CSRF token automatically to the form
  to prevent any other websites submitting forms to CaseVault-->

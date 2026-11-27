@@ -8,6 +8,19 @@
 <h1>Cases</h1>
 <p th:if="${canCreate}"><a th:href="@{/cases/new}">Report a new incident</a></p>
 
+<!-- Search and filter: method="get" puts them in the address, e.g. /cases?q=phish&status=OPEN. -->
+<form th:action="@{/cases}" method="get">
+    <label for="q">Search titles</label>
+    <input id="q" type="search" name="q" th:value="${q}" maxlength="100">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+        <option value="">All</option>
+        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                th:selected="${s == selectedStatus}"></option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
 <table>
     <tr><th>Title</th><th>Severity</th><th>Status</th><th>Created</th></tr>
     <tr th:each="c : ${cases}">

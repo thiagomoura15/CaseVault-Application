@@ -2,14 +2,14 @@ package com.northbridge.casevault.audit;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
-import java.util.UUID;
+import org.springframework.data.domain.Pageable;
 
-// Saves and loads audit events
+//saves and loads audit events
 public interface AuditEventRepository extends JpaRepository<AuditEvent, Long> {
 
-    // Every event, newest first
-    List<AuditEvent> findAllByOrderByOccurredAtDesc();
+    //the newest audit rows first.
+    List<AuditEvent> findAllByOrderByIdDesc(Pageable pageable);
 
-    // Everything one user did, newest first for when investigating one account
-    List<AuditEvent> findByActorIdOrderByOccurredAtDesc(UUID actorId);
+    //the newest rows for one action eg only LOGIN_FAILED
+    List<AuditEvent> findByActionOrderByIdDesc(AuditAction action, Pageable pageable);
 }

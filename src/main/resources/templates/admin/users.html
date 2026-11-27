@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User accounts</title>
+</head>
+<body>
+<h1>User accounts</h1>
+<!-- Only these fields are shown; the password hash never appears on the page. -->
+<table>
+    <tr><th>Username</th><th>Role</th><th>Status</th><th></th></tr>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.username}"></td>
+        <td th:text="${u.role}"></td>
+        <td th:text="${u.enabled} ? 'Active' : 'Disabled'"></td>
+        <td>
+            <form th:if="${u.enabled and u.id != me}" th:action="@{/admin/users/{id}/disable(id=${u.id})}" method="post">
+                <button type="submit">Disable</button>
+            </form>
+            <form th:if="${!u.enabled}" th:action="@{/admin/users/{id}/enable(id=${u.id})}" method="post">
+                <button type="submit">Enable</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<p><a th:href="@{/}">Home</a></p>
+</body>
+</html>

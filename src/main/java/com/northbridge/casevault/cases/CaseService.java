@@ -1,7 +1,10 @@
 package com.northbridge.casevault.cases;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import com.northbridge.casevault.audit.AuditAction;
 import com.northbridge.casevault.audit.AuditOutcome;
 import com.northbridge.casevault.audit.AuditService;
@@ -50,6 +53,44 @@ public class CaseService {
             //auditors will see an empty list
             return List.of();
         }
+    }
+
+    //searches case titles but only the cases this user can see and maximum 50 results
+    public List<IncidentCase> searchForUser(AppUser user, String term) {
+
+        //remove spaces at the ends and cut very long search words to 100 characters
+        String clean = term.trim();
+        if (clean.length() > 100) {
+            clean = clean.substring(0, 100);
+        }
+        //only the first 50 matches, so one search can't load the whole table
+        Pageable first50 = PageRequest.of(0, 50);
+        Role role = user.getRole();
+        if (role == Role.CLIENT_USER) {
+            return cases.findByOrgIdAndTitleContainingIgnoreCase(user.getOrgId(), clean, first50);
+        } else if (role == Role.ANALYST) {
+            return cases.findByAssignedAnalystIdAndTitleContainingIgnoreCase(user.getId(), clean, first50);
+        } else if (role == Role.CASE_MANAGER) {
+            return cases.findByTitleContainingIgnoreCase(clean, first50);
+        } else {
+            //auditors see no case content, so they get no results
+            return List.of();
+        }
+    }
+
+    //keeps only the cases with the chosen status,
+    //if no status is chosen it will keep them all.
+    public List<IncidentCase> filterByStatus(List<IncidentCase> found, CaseStatus status) {
+        if (status == null) {
+            return found;
+        }
+        List<IncidentCase> result = new ArrayList<>();
+        for (IncidentCase c : found) {
+            if (c.getStatus() == status) {
+                result.add(c);
+            }
+        }
+        return result;
     }
 
     //every lookup of one case goes through here.

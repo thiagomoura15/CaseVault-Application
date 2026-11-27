@@ -1,5 +1,6 @@
 package com.northbridge.casevault.cases;
 
+import java.util.List;
 import java.util.UUID;
 
 import com.northbridge.casevault.evidence.EvidenceService;
@@ -45,14 +46,29 @@ public class CaseController {
         this.evidence = evidence;
     }
 
-    //shows the list of cases when the user opens /cases
+    //shows the list of cases, narrowed by an optional search word  and status
     @GetMapping
-    public String list(Model model) {
+    public String list(@RequestParam(required = false) String q,
+                       @RequestParam(required = false) CaseStatus status, Model model) {
         //find who is logged in
         AppUser user = currentUser.get();
-        //give the page only the cases this user can see
-        model.addAttribute("cases", caseService.listForUser(user));
-        //tell the page whether to show the "new case" link if they are allowed to create a new case
+        List<IncidentCase> found;
+        if (q == null || q.isBlank()) {
+            //no search word, all the cases this user can see
+            found = caseService.listForUser(user);
+        } else {
+            //a search word, only the matching cases this user can see
+            found = caseService.searchForUser(user, q);
+        }
+        //then keep only the chosen status, if one was picked
+        found = caseService.filterByStatus(found, status);
+        model.addAttribute("cases", found);
+        //put the search word and status back in the form
+        model.addAttribute("q", q);
+        model.addAttribute("selectedStatus", status);
+        //the options for the status dropdown
+        model.addAttribute("statuses", CaseStatus.values());
+        // Tell the page whether to show the "new case" link.
         model.addAttribute("canCreate", policy.canCreate(user));
         //show templates/cases/list.html.
         return "cases/list";

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Audit log</title>
+</head>
+<body>
+<h1>Audit log (newest 100)</h1>
+<form th:action="@{/admin/audit}" method="get">
+    <label for="action">Action</label>
+    <select id="action" name="action">
+        <option value="">All</option>
+        <option th:each="a : ${actions}" th:value="${a}" th:text="${a}" th:selected="${a == selected}"></option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+<!-- Every value uses th:text: details can hold usernames people typed, so they must be escaped. -->
+<table>
+    <tr><th>Time</th><th>Action</th><th>Outcome</th><th>Role</th><th>Actor ID</th>
+        <th>Target</th><th>Target ID</th><th>IP</th><th>Detail</th></tr>
+    <tr th:each="e : ${events}">
+        <td th:text="${e.occurredAt}"></td>
+        <td th:text="${e.action}"></td>
+        <td th:text="${e.outcome}"></td>
+        <td th:text="${e.actorRole}"></td>
+        <td th:text="${e.actorId}"></td>
+        <td th:text="${e.targetType}"></td>
+        <td th:text="${e.targetId}"></td>
+        <td th:text="${e.sourceIp}"></td>
+        <td th:text="${e.detail}"></td>
+    </tr>
+</table>
+<p><a th:href="@{/}">Home</a></p>
+</body>
+</html>

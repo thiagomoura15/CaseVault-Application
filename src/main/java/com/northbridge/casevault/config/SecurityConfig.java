@@ -3,14 +3,16 @@ package com.northbridge.casevault.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.session.SessionRegistry;
+import org.springframework.security.core.session.SessionRegistryImpl;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.web.session.HttpSessionEventPublisher;
 
 //This class is the security setup which will include
 //password hashing, login/logout rules, sessions and security headers
-
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -20,6 +22,20 @@ public class SecurityConfig {
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(12);
+    }
+
+    //keeps a list of who is logged in and their sessions,
+    //so an accounts sessions can be ended
+    @Bean
+    SessionRegistry sessionRegistry() {
+        return new SessionRegistryImpl();
+    }
+
+    //tells the session list when a session ends (logout or timeout),
+    //so the list stays accurate
+    @Bean
+    HttpSessionEventPublisher httpSessionEventPublisher() {
+        return new HttpSessionEventPublisher();
     }
 
     //every request will pass through this first,
@@ -46,10 +62,12 @@ public class SecurityConfig {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID"))
 
-                //give a new session ID at login and allow only one session per user.
+                //give a new session ID at login, allow one session per user and use the shared session list
                 .sessionManagement(session -> session
                         .sessionFixation(fix -> fix.changeSessionId())
-                        .maximumSessions(1))
+                        .maximumSessions(1)
+                        .sessionRegistry(sessionRegistry())
+                        .expiredUrl("/login?expired"))
 
                 //only load content from our own site and never show the app inside another site.
                 .headers(headers -> headers

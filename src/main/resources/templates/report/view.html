@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Incident report</title>
+</head>
+<body>
+<!-- Only the fields in CaseReport can appear here, all shown with th:text. -->
+<h1>Incident report</h1>
+<h2 th:text="${report.title}">Title</h2>
+<p>Category: <span th:text="${report.category}"></span></p>
+<p>Severity: <span th:text="${report.severity}"></span></p>
+<p>Status: <span th:text="${report.status}"></span></p>
+<h2>Remediation actions</h2>
+<p th:if="${#lists.isEmpty(report.remediationActions)}">None recorded yet.</p>
+<ul>
+    <li th:each="a : ${report.remediationActions}" th:text="${a}">Action</li>
+</ul>
+<p><a th:href="@{/cases/{id}(id=${caseId})}">Back to case</a></p>
+</body>
+</html>

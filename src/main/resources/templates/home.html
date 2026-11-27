@@ -3,6 +3,7 @@
 <body>
 <h1>CaseVault</h1>
 <p>You are logged in.</p>
+<p><a th:href="@{/admin/audit}">Audit log</a> | <a th:href="@{/admin/users}">User accounts</a></p>
 <p><a th:href="@{/cases}">Cases</a></p>.
 <form th:action="@{/logout}" method="post">
     <button type="submit">Log out</button>
