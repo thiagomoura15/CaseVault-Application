@@ -117,3 +117,4 @@ Links each objective to the misuse case that threaten it, the requirement then p
 | O1 | MC-12 | SR-01, SR-04 | wrongPasswordIsRejected, database check of hashes |
 | O1 | MC-13 | SR-05 | caseViewIsAudited (residual risk accepted) |
 | O1 | MC-14 | SR-13 | manual two-browser test |
+| O1   | MC-15     | SR-06      | auditorCannotViewReport (expects 404)                        |

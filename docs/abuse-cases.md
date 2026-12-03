@@ -17,6 +17,7 @@ These are some external and internal misuse cases for CaseVault. Which describes
 |MC-12        |Automated password guessing and username probing.   |O1   |Wrong username or password will give the same message, BCrypt makes each password check slow.   |Attacker wont be able to tell if the username exists and each guest will take time.   |
 |MC-13        |Case manager browses every clients cases without need.   |O1   |All case views will be written in the audit log with who and when.   |Their jobs need this access so it cant be blocked but as it is being logged, auditors can spot the misuse.   |
 |MC-14   |Attacker keeps using a stolen login after the account has been disabled.   |O1   |Disabling an account will end all its active sessions and blocks new logins.   |The attacker's next request is sent to the login page and they cannot log back in. The account disable is audited.   |
+|MC-15        |Auditor tries to open case, report or evidence file by typing address.                                                                            |O1     |AccessPolicy gives auditors no case access, only can access audit log and user list                                                                               |404, so the auditor will learn nothing about the case                                                                                                                     |
 
 ## Detailed Misuse Cases:
 ### MC-01: Cross tenant case access
