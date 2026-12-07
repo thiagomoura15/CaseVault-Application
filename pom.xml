@@ -88,7 +88,7 @@
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-core</artifactId>
-			<version>3.3.1</version>
+			<version>3.3.2</version>
 		</dependency>
 	</dependencies>
 
@@ -97,6 +97,18 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- Command = ./mvnw dependency-check:check -->
+			<plugin>
+				<groupId>org.owasp</groupId>
+				<artifactId>dependency-check-maven</artifactId>
+				<version>12.2.2</version>
+				<configuration>
+					<nvdApiKey>${env.NVD_API_KEY}</nvdApiKey>
+					<formats>
+						<format>HTML</format>
+					</formats>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
