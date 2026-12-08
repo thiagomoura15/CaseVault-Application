@@ -6,10 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import com.northbridge.casevault.audit.AuditAction;
 import com.northbridge.casevault.audit.AuditOutcome;
 import com.northbridge.casevault.audit.AuditService;
@@ -120,7 +117,7 @@ public class EvidenceService {
         //find the last dot in the name
         int dot = name.lastIndexOf('.');
         //no dot means no file type, if there is a dot, take the letters after the dot
-        return dot == -1 ? "" : name.substring(dot + 1).toLowerCase();
+        return dot == -1 ? "" : name.substring(dot + 1).toLowerCase(Locale.ROOT);
     }
 
     //make the file name safe to show on the page

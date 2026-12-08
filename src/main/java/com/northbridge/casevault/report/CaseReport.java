@@ -18,7 +18,7 @@ public class CaseReport {
             this.category = category;
             this.severity = severity;
             this.status = status;
-            this.remediationActions = remediationActions;
+            this.remediationActions = List.copyOf(remediationActions);
         }
 
         //getters
