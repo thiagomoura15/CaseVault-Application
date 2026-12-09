@@ -1,0 +1,62 @@
+#This file will build, test and scan CaseVault for secrets on every push.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+#the pipeline can only read the code
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    #a throwaway database just for the tests
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: casevault
+          POSTGRES_USER: casevault_app
+          POSTGRES_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U casevault_app -d casevault"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    #secrets come from GitHub, never from this file
+    env:
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      SEED_PASSWORD: ${{ secrets.SEED_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   #full history, so Gitleaks can scan every commit
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run the tests
+        run: chmod +x mvnw && ./mvnw -B test
+
+      #keep the test reports as evidence, even if a step fails
+      - name: Save the test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/
