@@ -12,7 +12,7 @@
 <p>Created: <span th:text="${incidentCase.createdAt}"></span></p>
 <p th:text="${incidentCase.description}"></p>
 
-<!-- Only shown to case managers; the service checks again on the server. -->
+<!--/* Only shown to case managers; the service checks again on the server. */-->
 <div th:if="${isManager}">
     <h2>Manage case</h2>
     <form th:action="@{/cases/{id}/assign(id=${incidentCase.id})}" method="post">
@@ -33,7 +33,7 @@
     </form>
 </div>
 
-<!-- Notes: th:text shows user text as plain text, so HTML or scripts in a note can't run -->
+<!--/* Notes: th:text shows user text as plain text, so HTML or scripts in a note can't run */-->
 <h2>Notes</h2>
 <p th:if="${#lists.isEmpty(notes)}">No notes yet.</p>
 <div th:each="n : ${notes}">
@@ -41,7 +41,7 @@
     <p th:text="${n.body}">Note text</p>
 </div>
 
-<!-- Only shown to the assigned analyst and managers, NoteService checks again on the server -->
+<!--/* Only shown to the assigned analyst and managers, NoteService checks again on the server */-->
 <form th:if="${canAddNote}" th:action="@{/cases/{id}/notes(id=${incidentCase.id})}"
       th:object="${noteForm}" method="post">
     <p><label for="kind">Type</label><br>
@@ -54,7 +54,7 @@
     <button type="submit">Add note</button>
 </form>
 
-<!-- Evidence: file names shown with th:text and every link goes through the download check -->
+<!--/* Evidence: file names shown with th:text and every link goes through the download check */-->
 <h2>Evidence</h2>
 <p th:if="${#lists.isEmpty(evidence)}">No evidence uploaded yet.</p>
 <ul>
@@ -64,7 +64,7 @@
     </li>
 </ul>
 
-<!-- enctype="multipart/form-data" is needed for a form that sends a file. -->
+<!--/* enctype="multipart/form-data" is needed for a form that sends a file. */-->
 <form th:action="@{/cases/{id}/evidence(id=${incidentCase.id})}" method="post"
       enctype="multipart/form-data">
     <label for="file">Upload evidence (PDF, PNG, JPG or TXT, max 10 MB)</label><br>

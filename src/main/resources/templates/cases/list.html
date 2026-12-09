@@ -8,7 +8,7 @@
 <h1>Cases</h1>
 <p th:if="${canCreate}"><a th:href="@{/cases/new}">Report a new incident</a></p>
 
-<!-- Search and filter: method="get" puts them in the address, e.g. /cases?q=phish&status=OPEN. -->
+<!--/* Search and filter: method="get" puts them in the address, e.g. /cases?q=phish&status=OPEN. */-->
 <form th:action="@{/cases}" method="get">
     <label for="q">Search titles</label>
     <input id="q" type="search" name="q" th:value="${q}" maxlength="100">

@@ -98,7 +98,8 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
-			<!-- Command = ./mvnw dependency-check:check -->
+
+			<!-- Checks libraries against known vulnerabilities, run with ./mvnw dependency-check:check -->
 			<plugin>
 				<groupId>org.owasp</groupId>
 				<artifactId>dependency-check-maven</artifactId>
@@ -108,6 +109,26 @@
 					<formats>
 						<format>HTML</format>
 					</formats>
+				</configuration>
+			</plugin>
+
+			<!-- Scans code for bugs and security problems, run with ./mvnw compile spotbugs:spotbugs -->
+			<plugin>
+				<groupId>com.github.spotbugs</groupId>
+				<artifactId>spotbugs-maven-plugin</artifactId>
+				<version>4.9.8.3</version>
+				<configuration>
+					<effort>Max</effort>
+					<threshold>Low</threshold>
+					<htmlOutput>true</htmlOutput>
+					<plugins>
+						<!-- Security add-on for SQL injection, path traversal, log injection and more -->
+						<plugin>
+							<groupId>com.h3xstream.findsecbugs</groupId>
+							<artifactId>findsecbugs-plugin</artifactId>
+							<version>1.14.0</version>
+						</plugin>
+					</plugins>
 				</configuration>
 			</plugin>
 		</plugins>

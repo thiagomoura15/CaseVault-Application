@@ -69,10 +69,11 @@ public class SecurityConfig {
                         .sessionRegistry(sessionRegistry())
                         .expiredUrl("/login?expired"))
 
-                //only load content from our own site and never show the app inside another site.
+                //only load content from our own site, never show the app inside another site,
+                //only let forms submit to our own site and stop the page's base address being changed.
                 .headers(headers -> headers
                         .contentSecurityPolicy(csp -> csp
-                                .policyDirectives("default-src 'self'; frame-ancestors 'none'")));
+                                .policyDirectives("default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'")));
 
         return http.build();
     }

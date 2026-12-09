@@ -5,7 +5,7 @@
     <title>Error</title>
 </head>
 <body>
-<!-- A safe error page: no stack traces and no technical details. -->
+<!--/* A safe error page: no stack traces and no technical details. */-->
 <h1 th:text="'Error ' + ${status}">Error</h1>
 <p th:text="${message} ?: 'Something went wrong.'">Something went wrong.</p>
 <p th:if="${reference}">Reference: <code th:text="${reference}"></code></p>

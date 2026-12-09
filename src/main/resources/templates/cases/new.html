@@ -7,7 +7,7 @@
 <body>
 <h1>Report a new incident</h1>
 
-<!-- th:object links the form to CreateCaseForm; th:field fills each input in. -->
+<!--/* th:object links the form to CreateCaseForm; th:field fills each input in. */-->
 <form th:action="@{/cases}" th:object="${form}" method="post">
     <p><label for="title">Title</label><br>
         <input id="title" type="text" th:field="*{title}" maxlength="200" required>
