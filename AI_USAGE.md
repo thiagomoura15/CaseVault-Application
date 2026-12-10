@@ -14,7 +14,7 @@ This file declares how AI assistance was used in CaseVault, as required by the C
 | Testing | Structuring the test plan in docs/testing.md, and explaining how to perform manual tests | Performed every manual test myself (MT-01 to MT-41), took all screenshots and recorded the real results |
 | Scan triage | Explaining how to read Dependency-Check, SpotBugs and ZAP reports, and the CWE/OWASP taxonomy | Ran every scan myself and made the final triage decision for each finding (F-01 to F-13) |
 | CI pipeline | Drafted .github/workflows/ci.yml | Set up GitHub Secrets, pushed and confirmed the pipeline passes (TS-06) |
-| Docker | Wrote Dockerfile, .dockerignore and docker-compose.yml and explained each hardening setting | Built and ran the containers and verified each control with tests MT-36 to MT-41 |
+| Docker | Wrote Dockerfile, .dockerignore and docker-compose.yml and explained each hardening setting. Then guided me step by step through rebuilding the setup in a separate practice copy of the project | Built and ran the containers and verified each control with tests MT-36 to MT-41. To understand how it is created, I rebuilt it myself in a separate copy: generated a starting point with docker init, fixed the generated Dockerfile when it failed to build with Spring Boot 4, added the database and then added and tested each hardening setting one at a time. The submitted files are the original tested versions |
 | README| Drafted README.md from the project files, including run instructions, seeded users, test and scan commands and limitations.| Checked every command and instruction against my project and corrected anything inaccurate |
 ## What AI was not used for
 
