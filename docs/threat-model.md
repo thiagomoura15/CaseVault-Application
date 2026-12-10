@@ -55,7 +55,7 @@ List of threats found when applying STRIDE to each element of the data flow diag
 | Audit entries altered or deleted to hide actions | Application logs | R | 2 | 3 | 6 Med | Mitigate | No delete endpoint; insert-only DB role (push goal) | SR-05 |
 | Auditor sees evidence or notes | app -> Auditor | I | 2 | 3 | 6 Med | Mitigate | Role checks in AccessPolicy | SR-06 |
 | Malicious or vulnerable dependency in the build | Developer / GitHub CI → app (supply chain) | T | 2 | 3 | 6 Med | Mitigate | Dependency-Check, pinned versions, Gitleaks | SR-12, SR-07 |
-| Traffic read or changed in transit | User -><- app flows (internet boundary) | T, I | 2 | 3 | 6 Med | Mitigate | HTTPS only; Secure cookie flag | SR-08 |
+| Traffic read or changed in transit | User -><- app flows (internet boundary) | T, I | 2 | 3 | 6 Med | Partly mitigated (residual) | Secure cookie flag; HTTPS proxy (Caddy) planned, not yet built | SR-08 |
 | Analyst opens a case not assigned to them | app -> Analyst (role boundary) | I | 2 | 2 | 4 Med | Mitigate | Assignment check in AccessPolicy | SR-02 |
 | Script typed into a note or search box (XSS) | Client user → app | T | 2 | 3 | 6 Med | Mitigate | Validation, th:text escaping, CSP | SR-09 |
 | SQL injection in the search term | app -><- PostgreSQL | T | 1 | 3 | 3 Low | Mitigate | JPA parameterised queries | SR-09 |

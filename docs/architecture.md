@@ -13,7 +13,7 @@ CaseVault is a layered Spring Boot monolith. one application that is split into 
 
 ## Trust boundaries
 
-- **Internet boundary:** between users browsers and the application. All input crossing is untrusted. A reverse proxy (Caddy) for HTTPS.
+- **Internet boundary:** between users browsers and the application. All input crossing is untrusted. A reverse proxy (Caddy) for HTTPS (planned not yet implemented).
 - **Internal network boundary:** between the application and its data stores. PostgreSQL, the evidence file store and the logs will never be exposed to the internet.
 
 The application container runs as a non-root user, incase a attacker breaks into app they will have much less power as they will be a limited user, compared to a container ran as roog giving the attacker a powerful admin account with more access. With a read-only file system, which reduces the bigger blast radius from choosing monolith (ADR-02).
