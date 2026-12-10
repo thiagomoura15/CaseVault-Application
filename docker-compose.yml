@@ -1,0 +1,55 @@
+# This file will run CaseVault and its PostgreSQL database as hardened containers.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: casevault
+      POSTGRES_USER: casevault_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U casevault_app -d casevault"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: casevault:${APP_VERSION:-dev}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/casevault
+      DB_PASSWORD: ${DB_PASSWORD}
+      SEED_PASSWORD: ${SEED_PASSWORD}
+      EVIDENCE_DIR: /data/evidence
+      SPRING_JPA_SHOW_SQL: "false"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - evidence:/data/evidence
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  db-data:
+  evidence:

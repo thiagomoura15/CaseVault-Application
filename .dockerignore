@@ -1,0 +1,9 @@
+# This file will stop secrets and unneeded files being copied into the image.
+.env
+.git
+.github
+.idea
+target
+docs
+bin
+**/.DS_Store
