@@ -15,7 +15,7 @@ This file declares how AI assistance was used in CaseVault, as required by the C
 | Scan triage | Explaining how to read Dependency-Check, SpotBugs and ZAP reports, and the CWE/OWASP taxonomy | Ran every scan myself and made the final triage decision for each finding (F-01 to F-13) |
 | CI pipeline | Drafted .github/workflows/ci.yml | Set up GitHub Secrets, pushed and confirmed the pipeline passes (TS-06) |
 | Docker | Wrote Dockerfile, .dockerignore and docker-compose.yml and explained each hardening setting | Built and ran the containers and verified each control with tests MT-36 to MT-41 |
-| README | Drafted README.md from the project files, including run instructions, seeded users, test and scan commands and limitations.| Checked every command and instruction against my project and corrected anything inaccurate |
+| README| Drafted README.md from the project files, including run instructions, seeded users, test and scan commands and limitations.| Checked every command and instruction against my project and corrected anything inaccurate |
 ## What AI was not used for
 
 - AI did not run any tests or scans; all results in docs/testing.md come from my own runs.
